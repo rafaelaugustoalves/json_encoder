@@ -2,10 +2,10 @@ from typing import Any
 
 import numpy
 
-from json_encoder.memento_utils import create_basic_memento
-from json_encoder.public_enums import (
+from json_encoder_calc.memento_utils import create_basic_encoded_object, format_object_memento
+from json_encoder_calc.public_enums import (
     is_public_enum, encode_enum, decode_enum)
-from json_encoder.public_objects import (
+from json_encoder_calc.public_objects import (
     is_public_object, is_encoded_public_object, load_public_object)
 
 
@@ -24,10 +24,11 @@ def to_json_encodable(obj: Any) -> Any:
 
     if is_public_object(obj):
         try:
-            memento = obj.create_memento()
+            memento = obj.create_encoded_memento()
+            encoded_obj = format_object_memento(obj, memento)
         except AttributeError:
-            memento = create_basic_memento(obj)
-        return to_json_encodable(memento)
+            encoded_obj = create_basic_encoded_object(obj)
+        return encoded_obj
 
     if isinstance(obj, numpy.ndarray):
         encodable_obj = obj.tolist()
@@ -61,7 +62,7 @@ def to_json_encodable(obj: Any) -> Any:
     except TypeError as error:
         if 'object is not iterable' not in repr(error):
             raise error from None
-
+    
     # When there are no other known processing to make the object json
     # encodable, it is assumed that it's already encodable
     return obj
