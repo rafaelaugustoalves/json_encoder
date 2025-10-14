@@ -45,7 +45,7 @@ def is_public_enum(obj: Any) -> bool:
     return False
 
 
-def encode_enum(obj: PublicEnums):
+def encode_enum(obj: Enum):
     if not is_public_enum(obj):
         raise ValueError(f'Object {obj} is not known public enum')
     return f'__enum__.{obj}'
