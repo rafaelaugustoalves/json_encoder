@@ -1,3 +1,4 @@
+import json
 from typing import Any
 
 import numpy
@@ -111,3 +112,15 @@ def from_json_encodable(encodable_obj: Any) -> Any:
     # When there are no other known processing to further deserialize, the object
     # is assumed already deserialized
     return encodable_obj
+
+
+def from_json_file(filename: str) -> Any:
+    with open(filename, 'r') as file_handler:
+        encodable_obj = json.load(file_handler)
+    return from_json_encodable(encodable_obj)
+
+
+def to_json_file(obj: Any, filename: str) -> None:
+    encodable_obj = to_json_encodable(obj)
+    with open(filename, 'w') as file_handler:
+        json.dump(encodable_obj, file_handler, indent=4)
